@@ -301,6 +301,55 @@
       .card-grid--team { grid-template-columns: repeat(3, 1fr); }
     }
 
+    /* B2B: Schritte und Dreier-Raster */
+    .steps {
+      display: grid;
+      gap: var(--abstand-m);
+      grid-template-columns: 1fr;
+      list-style: none;
+      margin: var(--abstand-l) 0 0;
+      padding: 0;
+    }
+    .card-grid--three { grid-template-columns: 1fr; }
+
+    /* Formular */
+    .form { max-width: 40rem; margin-top: var(--abstand-l); }
+    .field { margin-bottom: var(--abstand-m); }
+    .field label { display: block; margin-bottom: var(--abstand-xs); font-weight: 600; }
+    .field input[type="text"],
+    .field input[type="email"],
+    .field input[type="tel"],
+    .field input[type="number"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: var(--abstand-s);
+      font: inherit;
+      color: var(--farbe-nachtblau);
+      background: var(--farbe-weiss);
+      border: 1px solid #6b7686;
+      border-radius: var(--radius);
+    }
+    .field [aria-invalid="true"] { border-color: #b3261e; border-width: 2px; }
+    .field-error { margin: var(--abstand-xs) 0 0; font-weight: 600; color: #b3261e; }
+    .field--check { display: grid; grid-template-columns: auto 1fr; gap: var(--abstand-xs) var(--abstand-s); align-items: start; }
+    .field--check input { width: 1.25rem; height: 1.25rem; margin-top: 0.2rem; }
+    .field--check label { margin: 0; font-weight: 400; }
+    .field--check .field-error { grid-column: 2; margin: 0; }
+    .form-status { margin: var(--abstand-m) 0 0; font-weight: 600; }
+    .form-status:focus { outline: none; }
+
+    /* Honeypot: aus dem sichtbaren Bereich geschoben */
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    @media (min-width: 48em) {
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .card-grid--three { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (min-width: 64em) {
+      .steps { grid-template-columns: repeat(4, 1fr); }
+    }
+
     /* Weniger Bewegung, wenn gewünscht */
     @media (prefers-reduced-motion: reduce) {
       * { scroll-behavior: auto !important; transition: none !important; }
@@ -444,13 +493,170 @@
 
     </div>
 
-    <!-- Ansicht: B2B -->
-    <section class="view section" id="view-b2b" data-title="Für Unternehmen – Radwerk" aria-labelledby="h-b2b">
-      <div class="container">
-        <h1 id="h-b2b" tabindex="-1">Für Unternehmen</h1>
-        <p>Platzhalter: Dienstradleasing, Kosten, Wartung, Kontaktformular.</p>
-      </div>
-    </section>
+    <!-- Ansicht: B2B. Alle Texte sind Platzhalter; keine genauen Preise (auch keine "ab"-Preise oder Beispielrechnungen). -->
+    <div class="view" id="view-b2b" data-title="Für Unternehmen – Radwerk">
+
+      <!-- Einleitung -->
+      <section class="section hero">
+        <div class="container">
+          <p class="eyebrow">Für Firmen, Kliniken und Kommunen</p>
+          <h1 id="h-b2b" tabindex="-1">Dienstrad und Wartung von Radwerk</h1>
+          <p class="lead">Platzhalter: Wir sind ein lokaler Betrieb und kennen die Menschen in der Region. Hier finden Sie erste Informationen zu Dienstradleasing, Kosten und Wartung für Ihre Beschäftigten.</p>
+          <div class="button-row">
+            <a class="button" href="#/b2b-kontakt">Beratung anfragen</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dienstradleasing: Ablauf -->
+      <section class="section section--alt" id="b2b-leasing" aria-labelledby="h-b2b-leasing">
+        <div class="container">
+          <h2 id="h-b2b-leasing">Dienstradleasing: So läuft es ab</h2>
+          <p class="section-intro">Platzhalter: Der genaue Ablauf wird mit Radwerk abgestimmt.</p>
+          <ol class="steps">
+            <li class="card">
+              <h3>1. Erstgespräch</h3>
+              <p>Platzhalter: Wir klären gemeinsam, was Ihr Unternehmen braucht.</p>
+            </li>
+            <li class="card">
+              <h3>2. Angebot</h3>
+              <p>Platzhalter: Sie erhalten ein Angebot, das zu Ihrem Unternehmen passt.</p>
+            </li>
+            <li class="card">
+              <h3>3. Rad auswählen</h3>
+              <p>Platzhalter: Ihre Beschäftigten probieren Räder bei uns vor Ort aus.</p>
+            </li>
+            <li class="card">
+              <h3>4. Übergabe und Betreuung</h3>
+              <p>Platzhalter: Wir übergeben die Räder und bleiben Ansprechpartner.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Kosten: Bausteine erklären, keine Preise -->
+      <section class="section" id="b2b-kosten" aria-labelledby="h-b2b-kosten">
+        <div class="container">
+          <h2 id="h-b2b-kosten">Kosten: Woraus sie sich zusammensetzen</h2>
+          <p class="section-intro">Die Kosten hängen von Ihrem Unternehmen und den gewählten Rädern ab. Deshalb erstellen wir Ihnen ein Angebot auf Anfrage.</p>
+          <ul class="card-grid card-grid--three">
+            <li class="card">
+              <h3>Leasingrate</h3>
+              <p>Platzhalter: Erklärung des Bausteins.</p>
+            </li>
+            <li class="card">
+              <h3>Service und Wartung</h3>
+              <p>Platzhalter: Erklärung des Bausteins.</p>
+            </li>
+            <li class="card">
+              <h3>Versicherung</h3>
+              <p>Platzhalter: Erklärung des Bausteins.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Wartung inkl. Jobleasing -->
+      <section class="section section--alt" id="b2b-wartung" aria-labelledby="h-b2b-wartung">
+        <div class="container">
+          <h2 id="h-b2b-wartung">Wartung, auch im Jobleasing</h2>
+          <p class="lead">Platzhalter: Wartungsangebote für Dienst- und Jobräder. Welche Leistungen enthalten sind, klären wir mit Ihnen im Gespräch.</p>
+        </div>
+      </section>
+
+      <!-- Ausbaustufen: einzelne Blöcke, die später ergänzt werden -->
+      <section class="section" id="b2b-stufen" aria-labelledby="h-b2b-stufen">
+        <div class="container">
+          <h2 id="h-b2b-stufen">Unser Angebot für Unternehmen</h2>
+          <p class="section-intro">Platzhalter: Weitere Informationen folgen in Stufen.</p>
+          <ul class="card-grid card-grid--three">
+            <li class="card">
+              <h3>Stufe 1: Erste Informationen</h3>
+              <p>Platzhalter: Inhalte der ersten Ausbaustufe, abgestimmt mit Radwerk.</p>
+            </li>
+            <li class="card">
+              <h3>Stufe 2</h3>
+              <p>Platzhalter: Wird später ergänzt.</p>
+            </li>
+            <li class="card">
+              <h3>Stufe 3</h3>
+              <p>Platzhalter: Wird später ergänzt.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Kontaktformular -->
+      <section class="section section--alt" id="b2b-kontakt" aria-labelledby="h-b2b-kontakt">
+        <div class="container">
+          <h2 id="h-b2b-kontakt">Beratung anfragen</h2>
+          <p class="section-intro">Schreiben Sie uns kurz, worum es geht. Wir melden uns bei Ihnen. Felder mit * sind Pflichtfelder.</p>
+
+          <form class="form" id="b2b-form" novalidate>
+            <div class="field">
+              <label for="f-name">Name *</label>
+              <input type="text" id="f-name" name="name" autocomplete="name" required aria-describedby="err-name">
+              <p class="field-error" id="err-name" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="f-firma">Firma *</label>
+              <input type="text" id="f-firma" name="firma" autocomplete="organization" required aria-describedby="err-firma">
+              <p class="field-error" id="err-firma" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="f-email">E-Mail *</label>
+              <input type="email" id="f-email" name="email" autocomplete="email" required aria-describedby="err-email">
+              <p class="field-error" id="err-email" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="f-telefon">Telefon (optional)</label>
+              <input type="tel" id="f-telefon" name="telefon" autocomplete="tel">
+            </div>
+
+            <div class="field">
+              <label for="f-mitarbeitende">Anzahl Mitarbeitende (optional)</label>
+              <input type="number" id="f-mitarbeitende" name="mitarbeitende" min="1" inputmode="numeric" aria-describedby="err-mitarbeitende">
+              <p class="field-error" id="err-mitarbeitende" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="f-interesse">Interesse (optional)</label>
+              <select id="f-interesse" name="interesse">
+                <option value="">Bitte wählen</option>
+                <option value="leasing">Dienstradleasing</option>
+                <option value="wartung">Wartung</option>
+                <option value="beides">Beides</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="f-nachricht">Nachricht *</label>
+              <textarea id="f-nachricht" name="nachricht" rows="5" required aria-describedby="err-nachricht"></textarea>
+              <p class="field-error" id="err-nachricht" hidden></p>
+            </div>
+
+            <!-- Honeypot gegen Spam: für Menschen unsichtbar, nicht per Tastatur erreichbar -->
+            <div class="hp" aria-hidden="true">
+              <label for="f-website">Bitte leer lassen</label>
+              <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="field field--check">
+              <input type="checkbox" id="f-datenschutz" name="datenschutz" required aria-describedby="err-datenschutz">
+              <label for="f-datenschutz">Ich habe die <a href="#/datenschutz">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Angaben zur Beantwortung meiner Anfrage einverstanden. *</label>
+              <p class="field-error" id="err-datenschutz" hidden></p>
+            </div>
+
+            <button class="button" type="submit">Anfrage senden</button>
+            <p class="form-status" id="form-status" role="status" tabindex="-1"></p>
+          </form>
+        </div>
+      </section>
+
+    </div>
 
     <!-- Ansicht: Impressum -->
     <section class="view section section--alt" id="view-impressum" data-title="Impressum – Radwerk" aria-labelledby="h-impressum">
@@ -497,6 +703,11 @@
       '#/kontakt': 'kontakt'
     };
 
+    // Abschnitte der B2B-Ansicht
+    var B2B_ANCHORS = {
+      '#/b2b-kontakt': 'b2b-kontakt'
+    };
+
     var navToggle = document.querySelector('.nav-toggle');
     var navList = document.getElementById('nav-list');
 
@@ -536,6 +747,8 @@
         showView(ROUTES[hash]);
       } else if (START_ANCHORS[hash]) {
         showView('view-start', START_ANCHORS[hash]);
+      } else if (B2B_ANCHORS[hash]) {
+        showView('view-b2b', B2B_ANCHORS[hash]);
       } else {
         // Unbekannter Hash: zurück zur Startseite
         window.location.replace('#/');
@@ -554,6 +767,85 @@
     navToggle.addEventListener('click', function () {
       var open = navList.classList.toggle('is-open');
       navToggle.setAttribute('aria-expanded', String(open));
+    });
+
+    // B2B-Formular: Validierung und Absenden
+    var form = document.getElementById('b2b-form');
+    var formStatus = document.getElementById('form-status');
+
+    function setError(fieldId, message) {
+      var field = document.getElementById('f-' + fieldId);
+      var error = document.getElementById('err-' + fieldId);
+      if (message) {
+        error.textContent = 'Fehler: ' + message;
+        error.hidden = false;
+        field.setAttribute('aria-invalid', 'true');
+      } else {
+        error.textContent = '';
+        error.hidden = true;
+        field.removeAttribute('aria-invalid');
+      }
+    }
+
+    // Prüft alle Felder, zeigt Fehlertexte am Feld, gibt das erste fehlerhafte Feld zurück (oder null).
+    function validateForm() {
+      var value = function (id) { return document.getElementById('f-' + id).value.trim(); };
+      var errors = [];
+
+      if (!value('name')) errors.push(['name', 'Bitte geben Sie Ihren Namen an.']);
+      if (!value('firma')) errors.push(['firma', 'Bitte geben Sie Ihre Firma an.']);
+
+      if (!value('email')) {
+        errors.push(['email', 'Bitte geben Sie Ihre E-Mail-Adresse an.']);
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value('email'))) {
+        errors.push(['email', 'Bitte geben Sie eine gültige E-Mail-Adresse an, zum Beispiel name@firma.de.']);
+      }
+
+      var count = value('mitarbeitende');
+      if (count && !(parseInt(count, 10) >= 1)) {
+        errors.push(['mitarbeitende', 'Bitte geben Sie eine ganze Zahl ab 1 an.']);
+      }
+
+      if (!value('nachricht')) errors.push(['nachricht', 'Bitte schreiben Sie uns eine kurze Nachricht.']);
+      if (!document.getElementById('f-datenschutz').checked) {
+        errors.push(['datenschutz', 'Bitte bestätigen Sie die Datenschutzerklärung.']);
+      }
+
+      ['name', 'firma', 'email', 'mitarbeitende', 'nachricht', 'datenschutz'].forEach(function (id) {
+        var found = errors.filter(function (e) { return e[0] === id; })[0];
+        setError(id, found ? found[1] : '');
+      });
+
+      return errors.length ? document.getElementById('f-' + errors[0][0]) : null;
+    }
+
+    // Platzhalter: Hier kommt später der Versandweg hin (mailto, Formulardienst oder Hoster-Formular)
+    // und die Erfassung der Anfrage für die Erfolgsmessung. Siehe tech-spec.md, offene Fragen 6 und 7.
+    function submitInquiry() {
+      return false; // false = nichts gesendet
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      formStatus.textContent = '';
+
+      var firstInvalid = validateForm();
+      if (firstInvalid) {
+        formStatus.textContent = 'Bitte prüfen Sie die markierten Felder.';
+        firstInvalid.focus();
+        return;
+      }
+
+      // Honeypot gefüllt: vermutlich ein Bot, still ignorieren
+      if (document.getElementById('f-website').value) return;
+
+      if (submitInquiry()) {
+        formStatus.textContent = 'Vielen Dank! Ihre Anfrage ist bei uns eingegangen.';
+        form.reset();
+      } else {
+        formStatus.textContent = 'Testversion: Das Formular ist noch nicht mit einem Versandweg verbunden. Ihre Angaben wurden nicht gesendet.';
+      }
+      formStatus.focus();
     });
 
     window.addEventListener('hashchange', route);
