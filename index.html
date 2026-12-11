@@ -178,8 +178,10 @@
       border-radius: var(--radius);
       cursor: pointer;
     }
-    .site-header nav { flex-basis: 100%; }
-    .nav-toggle { margin-left: auto; display: block; }
+    /* Mobil: Logo und Menü-Schaltfläche in einer Zeile, die Liste darunter über die volle Breite */
+    .site-header nav { display: contents; }
+    .nav-toggle { display: block; }
+    .nav-list { flex-basis: 100%; }
     .nav-list {
       display: none;
       list-style: none;
@@ -200,7 +202,8 @@
     .nav-list a[aria-current="page"] { color: var(--farbe-radblau); text-decoration: underline; text-underline-offset: 0.3em; }
 
     @media (min-width: 48em) {
-      .site-header nav { flex-basis: auto; }
+      .site-header nav { display: block; }
+      .nav-list, .nav-list.is-open { flex-basis: auto; }
       .nav-toggle { display: none; }
       .nav-list,
       .nav-list.is-open {
