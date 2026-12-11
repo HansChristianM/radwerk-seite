@@ -45,7 +45,7 @@ Beide Ansichten sind `<section>`-Blöcke in der `index.html`. Das Skript zeigt j
 - HTML5, semantisch (`header`, `nav`, `main`, `section`, `footer`), `lang="de"`.
 - CSS in einem `<style>`-Block im Kopf, Variablen (`--farbe-*`, `--abstand-*`) für Farben, Schrift, Abstände. Mobile-first, Breakpoints per `min-width`.
 - JavaScript in einem `<script>`-Block am Ende, ohne Module und Bibliotheken.
-- Schrift: Systemschriften oder lokal eingebundene Schrift, keine Google-Fonts-Einbindung (Datenschutz, siehe Offene Fragen).
+- Schrift: Plus Jakarta Sans (SIL Open Font License), lokal eingebunden aus `schriften/`, keine Google-Fonts-Einbindung (Datenschutz). Fallback: `system-ui`.
 - Bilder: im Ordner `bilder/`, `loading="lazy"`, `alt`-Texte auf Deutsch, Breite/Höhe gesetzt gegen Layout-Sprünge.
 
 ### Skript-Aufgaben (klein halten)
@@ -65,6 +65,7 @@ Pflichtfelder: Name, Firma, E-Mail, Nachricht. Optional: Telefon, Anzahl Mitarbe
 radwerk-seite/
 ├── index.html          # gesamte Seite: Markup, CSS, JS
 ├── bilder/             # Fotos Team, Laden, Räder (optimiert, WebP/JPG)
+├── schriften/          # Plus Jakarta Sans (WOFF2) und OFL-Lizenz
 ├── favicon.svg
 ├── PRD.md
 ├── tech-spec.md

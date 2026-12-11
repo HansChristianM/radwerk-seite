@@ -23,58 +23,216 @@
   </script>
 
   <style>
-    /* Gerüst: nur Struktur, das Design folgt in Schritt 2 */
+    /* Schrift: Plus Jakarta Sans, lokal eingebunden (Lizenz: schriften/OFL-Lizenz.txt) */
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      src: url("schriften/plus-jakarta-sans-latin-wght.woff2") format("woff2");
+      font-weight: 200 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
+      /* Farben laut design.md */
+      --farbe-radblau: #1f5fbf;
+      --farbe-radblau-dunkel: #184c99; /* nur für Hover von Radblau-Flächen */
+      --farbe-nachtblau: #0a1424;
+      --farbe-koralle: #ff6b4a;        /* nur als Fläche mit dunklem Text */
+      --farbe-cyan: #5cc8ff;           /* nur auf Nachtblau */
+      --farbe-weiss: #ffffff;
+      --farbe-hell: #f5f7fa;
+      --farbe-linie: #d9dfe8;
+
+      --schrift: "Plus Jakarta Sans", system-ui, sans-serif;
+
+      --abstand-xs: 0.5rem;
+      --abstand-s: 0.75rem;
       --abstand-m: 1rem;
+      --abstand-l: 2rem;
+      --abstand-xl: 4rem;
+
+      --radius: 4px;
+      --inhaltsbreite: 70rem;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: system-ui, sans-serif;
-      font-size: 1rem;
+      font-family: var(--schrift);
+      font-size: 1rem;           /* mindestens 16 px */
+      font-weight: 400;
       line-height: 1.5;
+      color: var(--farbe-nachtblau);
+      background: var(--farbe-weiss);
+    }
+
+    h1, h2, h3 {
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 0 0 var(--abstand-m);
+    }
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.5rem; font-weight: 700; }
+    h3 { font-size: 1.25rem; font-weight: 700; }
+    p { margin: 0 0 var(--abstand-m); }
+
+    a { color: var(--farbe-radblau); }
+    a:hover { color: var(--farbe-radblau-dunkel); }
+
+    /* Inhaltsbreite, zentriert */
+    .container {
+      width: 100%;
+      max-width: var(--inhaltsbreite);
+      margin: 0 auto;
+      padding: 0 var(--abstand-m);
     }
 
     /* Ansichten: ohne Klasse "is-active" unsichtbar */
     .view { display: none; }
     .view.is-active { display: block; }
 
+    /* Abschnitte: viel Weißraum, abwechselnd weiß und hellgrau */
+    .section { padding: var(--abstand-xl) 0; background: var(--farbe-weiss); }
+    .section--alt { background: var(--farbe-hell); }
+    .section--dark { background: var(--farbe-nachtblau); color: var(--farbe-weiss); }
+    .section--dark a { color: var(--farbe-cyan); }
+
     /* Fokus nach dem Routing auf die Hauptüberschrift, ohne Rahmen */
     .view h1:focus { outline: none; }
 
     /* Sichtbarer Tastaturfokus */
     a:focus-visible,
-    button:focus-visible {
-      outline: 3px solid currentColor;
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid var(--farbe-radblau);
       outline-offset: 2px;
+    }
+    .section--dark a:focus-visible,
+    .site-footer a:focus-visible {
+      outline-color: var(--farbe-cyan);
     }
 
     /* Sprunglink für Tastatur und Screenreader */
     .skip-link {
       position: absolute;
       left: -999px;
+      padding: var(--abstand-xs) var(--abstand-m);
+      background: var(--farbe-nachtblau);
+      color: var(--farbe-weiss);
     }
-    .skip-link:focus { left: var(--abstand-m); top: var(--abstand-m); }
+    .skip-link:focus { left: var(--abstand-m); top: var(--abstand-m); z-index: 10; }
+
+    /* Buttons: Radblau mit weißer Schrift, 4 px Rundung */
+    .button {
+      display: inline-block;
+      padding: var(--abstand-s) var(--abstand-l);
+      font: inherit;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--farbe-weiss);
+      background: var(--farbe-radblau);
+      border: 2px solid var(--farbe-radblau);
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+    .button:hover { background: var(--farbe-radblau-dunkel); border-color: var(--farbe-radblau-dunkel); color: var(--farbe-weiss); }
+    .button--outline { background: transparent; color: var(--farbe-radblau); }
+    .button--outline:hover { background: var(--farbe-hell); color: var(--farbe-radblau-dunkel); }
+    /* Koralle: höchstens ein Element pro Bildschirm, dunkler Text */
+    .button--accent { background: var(--farbe-koralle); border-color: var(--farbe-koralle); color: var(--farbe-nachtblau); }
+    .button--accent:hover { background: var(--farbe-koralle); border-color: var(--farbe-nachtblau); color: var(--farbe-nachtblau); }
+
+    /* Kopfzeile */
+    .site-header {
+      background: var(--farbe-weiss);
+      border-bottom: 1px solid var(--farbe-linie);
+    }
+    .site-header .container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--abstand-s);
+      padding-top: var(--abstand-s);
+      padding-bottom: var(--abstand-s);
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      text-decoration: none;
+      color: var(--farbe-radblau); /* Platzhalter, bis die Logo-Datei vorliegt */
+    }
 
     /* Navigation: mobil eingeklappt, ab 48em immer sichtbar */
-    .nav-toggle { display: inline-block; }
+    .nav-toggle {
+      display: inline-block;
+      padding: var(--abstand-xs) var(--abstand-m);
+      font: inherit;
+      font-weight: 600;
+      color: var(--farbe-radblau);
+      background: transparent;
+      border: 2px solid var(--farbe-radblau);
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+    .site-header nav { flex-basis: 100%; }
+    .nav-toggle { margin-left: auto; display: block; }
     .nav-list {
       display: none;
       list-style: none;
-      margin: 0;
+      margin: var(--abstand-s) 0 0;
       padding: 0;
+      border-top: 1px solid var(--farbe-linie);
     }
     .nav-list.is-open { display: block; }
+    .nav-list a {
+      display: block;
+      padding: var(--abstand-s) 0;
+      font-weight: 600;
+      color: var(--farbe-nachtblau);
+      text-decoration: none;
+      border-bottom: 1px solid var(--farbe-linie);
+    }
+    .nav-list a:hover { color: var(--farbe-radblau); }
+    .nav-list a[aria-current="page"] { color: var(--farbe-radblau); text-decoration: underline; text-underline-offset: 0.3em; }
 
     @media (min-width: 48em) {
+      .site-header nav { flex-basis: auto; }
       .nav-toggle { display: none; }
       .nav-list,
       .nav-list.is-open {
         display: flex;
-        gap: var(--abstand-m);
+        gap: var(--abstand-l);
+        margin: 0;
+        border-top: 0;
       }
+      .nav-list a { padding: var(--abstand-xs) 0; border-bottom: 0; }
+      h1 { font-size: 2.75rem; }
+      h2 { font-size: 1.875rem; }
+    }
+
+    /* Fußzeile */
+    .site-footer {
+      padding: var(--abstand-l) 0;
+      background: var(--farbe-nachtblau);
+      color: var(--farbe-weiss);
+    }
+    .site-footer .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--abstand-m);
+    }
+    .site-footer p { margin: 0; }
+    .site-footer ul { display: flex; gap: var(--abstand-l); list-style: none; margin: 0; padding: 0; }
+    .site-footer a { color: var(--farbe-cyan); }
+
+    /* Weniger Bewegung, wenn gewünscht */
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; transition: none !important; }
     }
   </style>
 </head>
@@ -82,6 +240,7 @@
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
   <header class="site-header">
+   <div class="container">
     <a class="logo" href="#/">Radwerk</a><!-- Platzhalter: Logo-Datei folgt -->
 
     <nav aria-label="Hauptnavigation">
@@ -96,42 +255,53 @@
         <li><a href="#/kontakt">Kontakt</a></li>
       </ul>
     </nav>
+   </div>
   </header>
 
   <main id="main">
 
     <!-- Ansicht: Startseite (Standard) -->
-    <section class="view" id="view-start" data-title="Radwerk – das nette Radwerk" aria-labelledby="h-start">
-      <h1 id="h-start" tabindex="-1">Startseite</h1>
-      <p>Platzhalter: Hero, Leistungen, Team, B2B-Teaser, Standort.</p>
+    <section class="view section" id="view-start" data-title="Radwerk – das nette Radwerk" aria-labelledby="h-start">
+      <div class="container">
+        <h1 id="h-start" tabindex="-1">Startseite</h1>
+        <p>Platzhalter: Hero, Leistungen, Team, B2B-Teaser, Standort.</p>
+      </div>
     </section>
 
     <!-- Ansicht: B2B -->
-    <section class="view" id="view-b2b" data-title="Für Unternehmen – Radwerk" aria-labelledby="h-b2b">
-      <h1 id="h-b2b" tabindex="-1">Für Unternehmen</h1>
-      <p>Platzhalter: Dienstradleasing, Kosten, Wartung, Kontaktformular.</p>
+    <section class="view section" id="view-b2b" data-title="Für Unternehmen – Radwerk" aria-labelledby="h-b2b">
+      <div class="container">
+        <h1 id="h-b2b" tabindex="-1">Für Unternehmen</h1>
+        <p>Platzhalter: Dienstradleasing, Kosten, Wartung, Kontaktformular.</p>
+      </div>
     </section>
 
     <!-- Ansicht: Impressum -->
-    <section class="view" id="view-impressum" data-title="Impressum – Radwerk" aria-labelledby="h-impressum">
-      <h1 id="h-impressum" tabindex="-1">Impressum</h1>
-      <p>Platzhalter: Rechtstext folgt.</p>
+    <section class="view section section--alt" id="view-impressum" data-title="Impressum – Radwerk" aria-labelledby="h-impressum">
+      <div class="container">
+        <h1 id="h-impressum" tabindex="-1">Impressum</h1>
+        <p>Platzhalter: Rechtstext folgt.</p>
+      </div>
     </section>
 
     <!-- Ansicht: Datenschutz -->
-    <section class="view" id="view-datenschutz" data-title="Datenschutz – Radwerk" aria-labelledby="h-datenschutz">
-      <h1 id="h-datenschutz" tabindex="-1">Datenschutz</h1>
-      <p>Platzhalter: Datenschutzerklärung folgt.</p>
+    <section class="view section section--alt" id="view-datenschutz" data-title="Datenschutz – Radwerk" aria-labelledby="h-datenschutz">
+      <div class="container">
+        <h1 id="h-datenschutz" tabindex="-1">Datenschutz</h1>
+        <p>Platzhalter: Datenschutzerklärung folgt.</p>
+      </div>
     </section>
 
   </main>
 
   <footer class="site-footer">
-    <p>&copy; Radwerk</p>
-    <ul>
-      <li><a href="#/impressum">Impressum</a></li>
-      <li><a href="#/datenschutz">Datenschutz</a></li>
-    </ul>
+    <div class="container">
+      <p>&copy; Radwerk</p>
+      <ul>
+        <li><a href="#/impressum">Impressum</a></li>
+        <li><a href="#/datenschutz">Datenschutz</a></li>
+      </ul>
+    </div>
   </footer>
 
   <script>
@@ -172,6 +342,17 @@
       }
     }
 
+    // Markiert den aktuellen Menüpunkt für Screenreader und Optik
+    function markCurrent(hash) {
+      navList.querySelectorAll('a').forEach(function (link) {
+        if (link.getAttribute('href') === hash) {
+          link.setAttribute('aria-current', 'page');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    }
+
     function route() {
       var hash = window.location.hash || '#/';
 
@@ -184,6 +365,7 @@
         window.location.replace('#/');
         return;
       }
+      markCurrent(hash);
       closeMenu();
     }
 

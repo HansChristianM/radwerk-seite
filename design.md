@@ -25,7 +25,7 @@ Ruhig, klar, ehrlich. Die Seite wirkt wie eine gute Werkstatt: aufgeräumt, nich
 
 ## 3. Schrift
 
-- Plus Jakarta Sans (Google Fonts), Schnitte 400 bis 800
+- Plus Jakarta Sans, lokal eingebunden aus `schriften/` (nicht von Google Fonts geladen, Datenschutz), Schnitte 400 bis 800
 - Überschriften 700 bis 800, Fließtext 400, Buttons 600
 - Fließtext mindestens 16 px, Zeilenabstand 1,5
 - Fallback: system-ui, sans-serif
