@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radwerk – das nette Radwerk</title>
+  <meta name="description" content="Radwerk: Ihr lokaler Fahrradladen mit Beratung, Werkstatt und Dienstradleasing für Unternehmen. (Platzhalter)">
+
+  <!-- Open Graph (Platzhalter, Bild und Adresse folgen) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Radwerk – das nette Radwerk">
+  <meta property="og:description" content="Ihr lokaler Fahrradladen mit Werkstatt und Dienstradleasing. (Platzhalter)">
+
+  <!-- Strukturierte Daten für die lokale Suche (Adresse, Telefon, Zeiten folgen) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Radwerk",
+    "description": "Lokaler Fahrradladen mit Werkstatt und Dienstradleasing."
+  }
+  </script>
+
+  <style>
+    /* Gerüst: nur Struktur, das Design folgt in Schritt 2 */
+    :root {
+      --abstand-m: 1rem;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    /* Ansichten: ohne Klasse "is-active" unsichtbar */
+    .view { display: none; }
+    .view.is-active { display: block; }
+
+    /* Fokus nach dem Routing auf die Hauptüberschrift, ohne Rahmen */
+    .view h1:focus { outline: none; }
+
+    /* Sichtbarer Tastaturfokus */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 2px;
+    }
+
+    /* Sprunglink für Tastatur und Screenreader */
+    .skip-link {
+      position: absolute;
+      left: -999px;
+    }
+    .skip-link:focus { left: var(--abstand-m); top: var(--abstand-m); }
+
+    /* Navigation: mobil eingeklappt, ab 48em immer sichtbar */
+    .nav-toggle { display: inline-block; }
+    .nav-list {
+      display: none;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-list.is-open { display: block; }
+
+    @media (min-width: 48em) {
+      .nav-toggle { display: none; }
+      .nav-list,
+      .nav-list.is-open {
+        display: flex;
+        gap: var(--abstand-m);
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <a class="logo" href="#/">Radwerk</a><!-- Platzhalter: Logo-Datei folgt -->
+
+    <nav aria-label="Hauptnavigation">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list">Menü</button>
+      <ul class="nav-list" id="nav-list">
+        <li><a href="#/">Start</a></li>
+        <li><a href="#/leistungen">Leistungen</a></li>
+        <li><a href="#/team">Team</a></li>
+        <li><a href="#/standort">Standort</a></li>
+        <li><a href="#/b2b">B2B</a></li>
+        <li><a href="#shop" rel="noopener">Shop</a><!-- Platzhalter: Adresse des externen Shops folgt --></li>
+        <li><a href="#/kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- Ansicht: Startseite (Standard) -->
+    <section class="view" id="view-start" data-title="Radwerk – das nette Radwerk" aria-labelledby="h-start">
+      <h1 id="h-start" tabindex="-1">Startseite</h1>
+      <p>Platzhalter: Hero, Leistungen, Team, B2B-Teaser, Standort.</p>
+    </section>
+
+    <!-- Ansicht: B2B -->
+    <section class="view" id="view-b2b" data-title="Für Unternehmen – Radwerk" aria-labelledby="h-b2b">
+      <h1 id="h-b2b" tabindex="-1">Für Unternehmen</h1>
+      <p>Platzhalter: Dienstradleasing, Kosten, Wartung, Kontaktformular.</p>
+    </section>
+
+    <!-- Ansicht: Impressum -->
+    <section class="view" id="view-impressum" data-title="Impressum – Radwerk" aria-labelledby="h-impressum">
+      <h1 id="h-impressum" tabindex="-1">Impressum</h1>
+      <p>Platzhalter: Rechtstext folgt.</p>
+    </section>
+
+    <!-- Ansicht: Datenschutz -->
+    <section class="view" id="view-datenschutz" data-title="Datenschutz – Radwerk" aria-labelledby="h-datenschutz">
+      <h1 id="h-datenschutz" tabindex="-1">Datenschutz</h1>
+      <p>Platzhalter: Datenschutzerklärung folgt.</p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; Radwerk</p>
+    <ul>
+      <li><a href="#/impressum">Impressum</a></li>
+      <li><a href="#/datenschutz">Datenschutz</a></li>
+    </ul>
+  </footer>
+
+  <script>
+    // Zuordnung Hash -> Ansicht. Unbekannte Hashes führen zur Startseite.
+    var ROUTES = {
+      '#/': 'view-start',
+      '#/b2b': 'view-b2b',
+      '#/impressum': 'view-impressum',
+      '#/datenschutz': 'view-datenschutz'
+    };
+
+    // Abschnitte der Startseite: Hash zeigt die Startseite und springt zum Anker.
+    var START_ANCHORS = {
+      '#/leistungen': 'leistungen',
+      '#/team': 'team',
+      '#/standort': 'standort',
+      '#/kontakt': 'kontakt'
+    };
+
+    var navToggle = document.querySelector('.nav-toggle');
+    var navList = document.getElementById('nav-list');
+
+    // Zeigt genau eine Ansicht, setzt Titel und Fokus, scrollt nach oben.
+    function showView(viewId, anchorId) {
+      document.querySelectorAll('.view').forEach(function (view) {
+        view.classList.toggle('is-active', view.id === viewId);
+      });
+
+      var active = document.getElementById(viewId);
+      document.title = active.dataset.title;
+
+      var anchor = anchorId ? document.getElementById(anchorId) : null;
+      if (anchor) {
+        anchor.scrollIntoView();
+      } else {
+        window.scrollTo(0, 0);
+        active.querySelector('h1').focus({ preventScroll: true });
+      }
+    }
+
+    function route() {
+      var hash = window.location.hash || '#/';
+
+      if (ROUTES[hash]) {
+        showView(ROUTES[hash]);
+      } else if (START_ANCHORS[hash]) {
+        showView('view-start', START_ANCHORS[hash]);
+      } else {
+        // Unbekannter Hash: zurück zur Startseite
+        window.location.replace('#/');
+        return;
+      }
+      closeMenu();
+    }
+
+    // Mobiles Menü
+    function closeMenu() {
+      navList.classList.remove('is-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    navToggle.addEventListener('click', function () {
+      var open = navList.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', String(open));
+    });
+
+    window.addEventListener('hashchange', route);
+    route();
+  </script>
+</body>
+</html>
