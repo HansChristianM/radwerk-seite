@@ -96,7 +96,7 @@
     .section { padding: var(--abstand-xl) 0; background: var(--farbe-weiss); }
     .section--alt { background: var(--farbe-hell); }
     .section--dark { background: var(--farbe-nachtblau); color: var(--farbe-weiss); }
-    .section--dark a { color: var(--farbe-cyan); }
+    .section--dark a:not(.button) { color: var(--farbe-cyan); }
 
     /* Fokus nach dem Routing auf die Hauptüberschrift, ohne Rahmen */
     .view h1:focus { outline: none; }
@@ -230,6 +230,77 @@
     .site-footer ul { display: flex; gap: var(--abstand-l); list-style: none; margin: 0; padding: 0; }
     .site-footer a { color: var(--farbe-cyan); }
 
+    /* Startseite */
+    .hero { padding: var(--abstand-xl) 0; }
+    .eyebrow {
+      margin: 0 0 var(--abstand-xs);
+      font-weight: 600;
+      color: var(--farbe-radblau);
+    }
+    .lead { font-size: 1.125rem; max-width: 40rem; }
+    .section-intro { max-width: 40rem; }
+    .button-row { display: flex; flex-wrap: wrap; gap: var(--abstand-m); margin-top: var(--abstand-l); }
+
+    /* Raster für Leistungen und Team: mobil eine Spalte */
+    .card-grid {
+      display: grid;
+      gap: var(--abstand-m);
+      grid-template-columns: 1fr;
+      list-style: none;
+      margin: var(--abstand-l) 0 0;
+      padding: 0;
+    }
+    .card {
+      padding: var(--abstand-l);
+      background: var(--farbe-weiss);
+      border: 1px solid var(--farbe-linie);
+      border-radius: var(--radius);
+    }
+    .card h3 { margin-top: var(--abstand-s); }
+    .card p { margin: 0; }
+
+    /* Icons: Outline im 24-px-Raster */
+    .icon {
+      fill: none;
+      stroke: var(--farbe-radblau);
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Team: Platzhalter statt Foto, bis echte Bilder vorliegen */
+    .person h3 { margin-bottom: 0; }
+    .person p { margin: 0; }
+    .photo-placeholder {
+      aspect-ratio: 4 / 3;
+      margin-bottom: var(--abstand-s);
+      background: var(--farbe-hell);
+      border: 1px dashed var(--farbe-linie);
+      border-radius: var(--radius);
+    }
+
+    /* Standort */
+    .location-grid { display: grid; gap: var(--abstand-l); grid-template-columns: 1fr; margin-top: var(--abstand-l); }
+    .location address { font-style: normal; margin-bottom: var(--abstand-m); }
+    .hours { border-collapse: collapse; width: 100%; max-width: 28rem; }
+    .hours th, .hours td {
+      padding: var(--abstand-xs) 0;
+      text-align: left;
+      border-bottom: 1px solid var(--farbe-linie);
+    }
+    .hours th { font-weight: 600; }
+
+    @media (min-width: 48em) {
+      .hero { padding: 6rem 0; }
+      .card-grid { grid-template-columns: repeat(2, 1fr); }
+      .card-grid--team { grid-template-columns: repeat(3, 1fr); }
+      .location-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 64em) {
+      .card-grid { grid-template-columns: repeat(4, 1fr); }
+      .card-grid--team { grid-template-columns: repeat(3, 1fr); }
+    }
+
     /* Weniger Bewegung, wenn gewünscht */
     @media (prefers-reduced-motion: reduce) {
       * { scroll-behavior: auto !important; transition: none !important; }
@@ -260,13 +331,118 @@
 
   <main id="main">
 
-    <!-- Ansicht: Startseite (Standard) -->
-    <section class="view section" id="view-start" data-title="Radwerk – das nette Radwerk" aria-labelledby="h-start">
-      <div class="container">
-        <h1 id="h-start" tabindex="-1">Startseite</h1>
-        <p>Platzhalter: Hero, Leistungen, Team, B2B-Teaser, Standort.</p>
-      </div>
-    </section>
+    <!-- Ansicht: Startseite (Standard). Alle Texte sind Platzhalter, bis Radwerk Inhalte liefert. -->
+    <div class="view" id="view-start" data-title="Radwerk – das nette Radwerk">
+
+      <!-- Hero -->
+      <section class="section hero">
+        <div class="container">
+          <p class="eyebrow">Platzhalter: Ort</p>
+          <h1 id="h-start" tabindex="-1">Das nette Radwerk: Ihr Fahrradladen vor Ort</h1>
+          <p class="lead">Platzhalter: Ein bis zwei Sätze zu Radwerk. Wer wir sind, was uns antreibt und warum Sie bei uns persönlich beraten werden.</p>
+          <div class="button-row">
+            <a class="button" href="#shop" rel="noopener">Zum Shop</a><!-- Platzhalter: Adresse des externen Shops folgt -->
+            <a class="button button--outline" href="#/b2b">Für Unternehmen</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Leistungen: Liste muss mit der alten Seite abgeglichen werden -->
+      <section class="section section--alt" id="leistungen" aria-labelledby="h-leistungen">
+        <div class="container">
+          <h2 id="h-leistungen">Leistungen</h2>
+          <p class="section-intro">Platzhalter: Die endgültige Liste folgt nach Abgleich mit der bisherigen Seite.</p>
+          <ul class="card-grid">
+            <li class="card">
+              <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+              <h3>Beratung und Verkauf</h3>
+              <p>Platzhalter: Kurzbeschreibung.</p>
+            </li>
+            <li class="card">
+              <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>
+              <h3>Werkstatt und Reparatur</h3>
+              <p>Platzhalter: Kurzbeschreibung.</p>
+            </li>
+            <li class="card">
+              <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-8h5l3 8M10 8l3 8"/></svg>
+              <h3>Räder und E-Bikes</h3>
+              <p>Platzhalter: Kurzbeschreibung.</p>
+            </li>
+            <li class="card">
+              <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 5h2l2 10h9l2-7H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>
+              <h3>Online-Shop</h3>
+              <p>Platzhalter: Kurzbeschreibung. Der Shop läuft bei einem externen Anbieter.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Team: Personen hinter Radwerk -->
+      <section class="section" id="team" aria-labelledby="h-team">
+        <div class="container">
+          <h2 id="h-team">Die Menschen hinter Radwerk</h2>
+          <p class="section-intro">Platzhalter: Wer wir sind. Fotos, Namen und Rollen folgen, sobald die Einwilligungen vorliegen.</p>
+          <ul class="card-grid card-grid--team">
+            <li class="person">
+              <div class="photo-placeholder" role="img" aria-label="Platzhalter für ein Foto von Merle"></div>
+              <h3>Merle</h3>
+              <p>Rolle folgt</p>
+            </li>
+            <li class="person">
+              <div class="photo-placeholder" role="img" aria-label="Platzhalter für ein Foto von Dilan"></div>
+              <h3>Dilan</h3>
+              <p>Rolle folgt</p>
+            </li>
+            <li class="person">
+              <div class="photo-placeholder" role="img" aria-label="Platzhalter für ein Foto von Svenja"></div>
+              <h3>Svenja</h3>
+              <p>Rolle folgt</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- B2B-Teaser -->
+      <section class="section section--dark" id="b2b-teaser" aria-labelledby="h-b2b-teaser">
+        <div class="container">
+          <h2 id="h-b2b-teaser">Dienstrad für Ihr Unternehmen</h2>
+          <p class="lead">Platzhalter: Kurze Erklärung zu Dienstradleasing und Wartung für Firmen, Kliniken und Kommunen aus der Region.</p>
+          <a class="button button--accent" href="#/b2b">Beratung anfragen</a>
+        </div>
+      </section>
+
+      <!-- Standort und Kontakt: Daten je Standort getrennt halten, Göttingen später als weiterer Block -->
+      <section class="section section--alt" id="standort" aria-labelledby="h-standort">
+        <div class="container">
+          <h2 id="h-standort">Standort und Kontakt</h2>
+          <div class="location-grid">
+            <article class="location" aria-labelledby="h-laden">
+              <h3 id="h-laden">Platzhalter: Name des Ladens</h3>
+              <address>
+                Straße und Hausnummer<br>
+                PLZ Ort
+              </address>
+              <p id="kontakt">
+                Telefon: Platzhalter<br>
+                E-Mail: Platzhalter
+              </p>
+            </article>
+            <div class="location" aria-labelledby="h-zeiten">
+              <h3 id="h-zeiten">Öffnungszeiten</h3>
+              <table class="hours">
+                <tbody>
+                  <tr><th scope="row">Montag bis Freitag</th><td>Platzhalter</td></tr>
+                  <tr><th scope="row">Samstag</th><td>Platzhalter</td></tr>
+                  <tr><th scope="row">Sonntag</th><td>Platzhalter</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- Später: weiterer Standort (Göttingen) als eigener Block -->
+          </div>
+        </div>
+      </section>
+
+    </div>
 
     <!-- Ansicht: B2B -->
     <section class="view section" id="view-b2b" data-title="Für Unternehmen – Radwerk" aria-labelledby="h-b2b">
