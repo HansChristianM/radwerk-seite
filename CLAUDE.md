@@ -16,6 +16,8 @@ Neue Website für Radwerk (lokaler Fahrradladen, weitere Filiale in Göttingen g
 - Erfolg: Zahl der B2B-Kunden und -Bestellungen (Messung startet erst nach ca. 6 Monaten)
 
 ## Arbeitsweise
+- Halte dich an [PRD.md](PRD.md), [tech-spec.md](tech-spec.md) und [design.md](design.md)
+- Technik: Reines HTML, CSS und JavaScript, eine `index.html`, kein Build-Schritt
 - Sprache: Deutsch für Texte und Kommentare
 - Git: Branch `main`, kleine Commits mit kurzer Beschreibung
 - Nicht committen: `.env`, `node_modules/`, `Thumbs.db`, `.DS_Store` (steht in [.gitignore](.gitignore))
