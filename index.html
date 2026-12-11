@@ -350,6 +350,11 @@
       .steps { grid-template-columns: repeat(4, 1fr); }
     }
 
+    /* Hinweisband (z. B. fehlende Shop-Adresse) */
+    .notice { margin: 0; background: var(--farbe-nachtblau); color: var(--farbe-weiss); }
+    .notice:empty { display: none; }
+    .notice { padding: var(--abstand-s) var(--abstand-m); text-align: center; font-weight: 600; }
+
     /* Weniger Bewegung, wenn gewünscht */
     @media (prefers-reduced-motion: reduce) {
       * { scroll-behavior: auto !important; transition: none !important; }
@@ -359,6 +364,9 @@
 <body>
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
+  <!-- SHOP-ADRESSE: Alle Shop-Links tragen das Attribut data-shop (Navigation, Hero der Startseite).
+       Sobald die Adresse des externen B2C-Shops feststeht, in diesen Links href="#shop" durch die Adresse ersetzen.
+       Danach greift der Platzhalter-Hinweis unten nicht mehr. -->
   <header class="site-header">
    <div class="container">
     <a class="logo" href="#/">Radwerk</a><!-- Platzhalter: Logo-Datei folgt -->
@@ -371,12 +379,15 @@
         <li><a href="#/team">Team</a></li>
         <li><a href="#/standort">Standort</a></li>
         <li><a href="#/b2b">B2B</a></li>
-        <li><a href="#shop" rel="noopener">Shop</a><!-- Platzhalter: Adresse des externen Shops folgt --></li>
+        <li><a href="#shop" rel="noopener" data-shop>Shop</a></li>
         <li><a href="#/kontakt">Kontakt</a></li>
       </ul>
     </nav>
    </div>
   </header>
+
+  <!-- Hinweis, solange die Shop-Adresse fehlt (wird nur per Skript befüllt) -->
+  <p class="notice" id="shop-notice" role="status"></p>
 
   <main id="main">
 
@@ -390,7 +401,7 @@
           <h1 id="h-start" tabindex="-1">Das nette Radwerk: Ihr Fahrradladen vor Ort</h1>
           <p class="lead">Platzhalter: Ein bis zwei Sätze zu Radwerk. Wer wir sind, was uns antreibt und warum Sie bei uns persönlich beraten werden.</p>
           <div class="button-row">
-            <a class="button" href="#shop" rel="noopener">Zum Shop</a><!-- Platzhalter: Adresse des externen Shops folgt -->
+            <a class="button" href="#shop" rel="noopener" data-shop>Zum Shop</a>
             <a class="button button--outline" href="#/b2b">Für Unternehmen</a>
           </div>
         </div>
@@ -846,6 +857,17 @@
         formStatus.textContent = 'Testversion: Das Formular ist noch nicht mit einem Versandweg verbunden. Ihre Angaben wurden nicht gesendet.';
       }
       formStatus.focus();
+    });
+
+    // Shop-Links: Solange noch keine Adresse eingetragen ist (href="#shop"), zeigen wir einen Hinweis
+    // statt zur Startseite zu springen. Mit echter Adresse folgt der Link ganz normal zum externen Shop.
+    var shopNotice = document.getElementById('shop-notice');
+    document.querySelectorAll('a[data-shop]').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        if (link.getAttribute('href') !== '#shop') return;
+        event.preventDefault();
+        shopNotice.textContent = 'Platzhalter: Die Adresse des Shops wird nach Klärung mit Radwerk eingetragen.';
+      });
     });
 
     window.addEventListener('hashchange', route);
