@@ -160,7 +160,7 @@
       padding-bottom: var(--abstand-s);
     }
     .logo { display: block; line-height: 0; }
-    .logo img { display: block; height: 2.75rem; width: auto; } /* Logo nur auf hellem Grund, unverändert */
+    .logo img { display: block; height: 2.25rem; width: auto; } /* Logo nur auf hellem Grund, unverändert */
 
     /* Navigation: mobil eingeklappt, ab 48em immer sichtbar */
     .nav-toggle {
@@ -199,6 +199,7 @@
 
     @media (min-width: 48em) {
       .site-header nav { display: block; }
+      .logo img { height: 2.75rem; }
       .nav-list, .nav-list.is-open { flex-basis: auto; }
       .nav-toggle { display: none; }
       .nav-list,
