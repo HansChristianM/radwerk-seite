@@ -65,7 +65,7 @@ Ergänzt die PRD-Kriterien um die "Fertig, wenn"-Punkte des Tickets. Diese Punkt
 
 ### Abweichungen zwischen Ticket und Bestand (vor dem Test klären)
 
-- Der Navigationspunkt heißt "B2B", das Ticket verlangt "Für Unternehmen". Der Startseiten-Teaser heißt schon "Für Unternehmen".
+- Erledigt: Der Navigationspunkt heißt jetzt "Für Unternehmen" (wie im Ticket und im Startseiten-Teaser).
 - Es gibt keinen Button "Angebot anfragen", das Formular steht direkt auf `#/b2b`.
 - Das Formular hat statt "Ansprechperson" das Feld "Name" und statt "ungefähre Zahl der Beschäftigten" das Feld "Anzahl Mitarbeitende (optional)". Das Ticket nennt das Feld als Teil des Formulars, ohne Angabe ob Pflicht.
 - Titel offen: "Dienstrad für Arbeitgeber" (Ticket) oder "Dienstrad für Unternehmen" (Seite). Tests T2 und T6 danach anpassen.
