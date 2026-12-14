@@ -47,5 +47,5 @@ Neue Website für Radwerk (lokaler Fahrradladen, weitere Filiale in Göttingen g
 - Offene Punkte aus [notizen.md](notizen.md) und der Offene-Fragen-Liste der tech-spec (z. B. Systemanbindungen, genaue Inhalte, Formularweg) vor der Umsetzung mit dem Kunden klären
 
 ## Bekannte Widersprüche
-- Firmenname: Logo und Bilder sagen "Radwerk Mitte", der Rest des Projekts "Radwerk". Von Merle bestätigen lassen.
+- Gelöst: Firmenname ist "Radwerk Mitte" (entschieden). Texte der Seite daran angleichen.
 - Gelöst: Schrift (design.md verlangte Google Fonts, tech-spec schloss sie aus). Die Schrift ist jetzt lokal eingebunden, beide Dokumente sind angepasst.
