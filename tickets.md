@@ -5,26 +5,27 @@
 Quelle: Mail von Merle Vogelsang vom 14.12.
 
 ### Anlass
-Das Klinikum Lindenhain hat sich gemeldet: Die Pflegedienstleitungen finden auf der Website keine Informationen zum Dienstrad. Merle Vogelsang wünscht einen B2B-Einstieg mit kurzem Text und einem Weg zur Anfrage.
+Das Klinikum Lindenhain hat sich bei uns gemeldet: Die Pflegedienstleitungen finden auf unserer Website keine Informationen zum Dienstrad. Bisher gibt es keinen Einstieg für Firmenkunden.
 
 ### Zielgruppe
-Entscheider bei Arbeitgebern, zum Beispiel Pflegedienstleitungen und Personalabteilungen in Kliniken, Firmen und Kommunen. Sie sind keine Fahrrad-Fachleute, haben wenig Zeit und wollen schnell wissen: Was ist das Angebot, was bringt es uns und wie fragen wir an?
+Entscheider bei Arbeitgebern, zum Beispiel Pflegedienstleitungen und Personalabteilungen. Sie sind keine Fahrrad-Fachleute, haben wenig Zeit und wollen schnell wissen: Was ist das Angebot, was bringt es uns und wie fragen wir an?
 
-### Was genau geändert wird
-- Auf der B2B-Ansicht (`#/b2b`) kommt ganz oben ein kurzer Einstiegsabschnitt "Dienstrad für Arbeitgeber" dazu, oberhalb von "Dienstradleasing: So läuft es ab".
-- Der Abschnitt beantwortet die drei Fragen der Zielgruppe in einfacher Sprache und ohne Fachbegriffe: Was ist das Angebot? Was bringt es uns? Wie fragen wir an? Er enthält höchstens etwa 100 Wörter und ist per Sie formuliert, sachlich und warm.
-- Er enthält einen Button "Beratung anfragen", der zum bestehenden Formular `#b2b-kontakt` springt.
-- Der Teaser auf der Startseite verlinkt künftig auf diesen Abschnitt.
-- Der Inhalt steht im HTML. Es gibt keine Preise, auch keine "ab"-Preise oder Beispielrechnungen, und keine Superlative oder absoluten Zusagen.
+### Was geändert wird
+- **Seite:** Neue Seite "Dienstrad für Unternehmen" mit einem kurzen Text von etwa 150 bis 250 Wörtern. Inhalt: was Radwerk Mitte anbietet, wie der Ablauf für Arbeitgeber aussieht und welche Vorteile Arbeitgeber und Beschäftigte haben. Die Inhalte liefert und prüft die Geschäftsführung.
+- **Weg zur Anfrage:** Ein gut sichtbarer Button "Angebot anfragen". Er führt zu einem Formular mit den Feldern Firma, Ansprechperson, E-Mail, Telefon (freiwillig), ungefähre Zahl der Beschäftigten und Nachricht. Alternativ kann der Button auf ein bestehendes Kontaktformular mit vorausgewähltem Betreff "Dienstrad B2B" führen.
+- **Auffindbarkeit:** Ein Link "Für Unternehmen" kommt in die Hauptnavigation, ein Teaser auf die Startseite.
+- **Leitplanken (CLAUDE.md):** Keine Preise, auch keine "ab"-Preise oder Beispielrechnungen. Keine Superlative ohne Beleg, keine absoluten Zusagen wie "wartungsfrei". Texte per Sie.
 
 ### Fertig, wenn
-1. Der Abschnitt ist auf `#/b2b` ganz oben sichtbar und mit "Dienstrad für Arbeitgeber" betitelt.
-2. Der Text beantwortet erkennbar die drei Fragen: Angebot, Nutzen, Anfrage. Er kommt ohne unerklärte Fachbegriffe aus.
-3. Der Button führt per Klick zum Formular. Das Formular lässt sich abschicken und die Anfrage wird weiterhin zählbar erfasst.
-4. Der Text enthält keine Zahlen zu Preisen, keine Superlative und keine Wörter wie "wartungsfrei".
-5. Die Ansicht funktioniert mobil (schmales Fenster) ohne waagerechtes Scrollen, und die Tastaturbedienung klappt.
-6. Merle hat Text und Platzierung abgenommen, in Abstimmung mit ihrem Vater.
+- [ ] Die Seite ist von der Startseite mit höchstens einem Klick erreichbar und über die Navigation zu finden.
+- [ ] Die Seite erklärt in Alltagssprache ohne Fachbegriffe, was das Angebot ist und wie der Ablauf aussieht. Die Geschäftsführung hat den Text freigegeben.
+- [ ] Der Button "Angebot anfragen" ist auf Desktop und Smartphone ohne Scrollen sichtbar.
+- [ ] Eine Testanfrage über das Formular kommt im vereinbarten Postfach an, und der Absender sieht eine Bestätigung.
+- [ ] Das Formular hat einen Datenschutzhinweis und Pflichtfeldprüfung und lässt sich mit der Tastatur bedienen.
+- [ ] Eine Suche nach "Dienstrad" (Websitesuche bzw. Google-Titel und -Beschreibung) findet die Seite.
+- [ ] Das Klinikum Lindenhain hat den Link zur Seite bekommen.
 
-### Offen, vor der Umsetzung klären
-- Die B2B-Ansicht mit Ablauf, Kosten, Wartung und Formular gibt es im Code bereits. Das Ticket ergänzt nur den kurzen Einstieg. Bitte bestätigen, dass das gemeint ist.
-- Soll es ein eigener Anfrage-Hinweis nur für Kliniken sein, oder reicht das bestehende Formular? Ein Feld "Branche/Einrichtung" würde die Anfragen aus dem Klinikum auswertbar machen.
+### Offen
+- Wer bei uns die Anfragen bekommt, also welches Postfach und welche Ansprechperson, steht noch nicht fest. Das muss vor dem Livegang geklärt sein.
+- Abgleich mit dem Bestand: Die Ansicht `#/b2b` (Ablauf, Kosten, Wartung, Ausbaustufen, Formular), der Navigationspunkt "B2B", der Startseiten-Teaser und ein Formular mit Firma, Name, E-Mail, Telefon, Mitarbeitendenzahl und Nachricht gibt es schon. Soll die neue Seite `#/b2b` ersetzen, ergänzen oder als Einstieg davor stehen? Und soll der Navigationspunkt in "Für Unternehmen" umbenannt werden, der Button in "Angebot anfragen"?
+- Der Seitentitel steht einmal als "Dienstrad für Arbeitgeber" (Ticket) und einmal als "Dienstrad für Unternehmen" (Seite). Welcher gilt?
