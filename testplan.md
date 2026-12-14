@@ -49,6 +49,29 @@ Quelle: Akzeptanzkriterien in [PRD.md](PRD.md). Die Seite ist `index.html` und w
 | 15 | Die Kosten bleiben im Budget von 6.000 €. | Aufwand und Kosten zusammenrechnen und mit dem Budget vergleichen. | ✅ |
 | 16 | Merle hat die Seite nach Abstimmung mit ihrem Vater abgenommen. | Abnahme schriftlich festhalten (E-Mail oder Protokoll mit Datum). | ✅ |
 
+## Ticket "B2B-Einstieg Dienstrad für Arbeitgeber" ([tickets.md](tickets.md))
+
+Ergänzt die PRD-Kriterien um die "Fertig, wenn"-Punkte des Tickets. Diese Punkte sind neu und nicht von der Annahme "alles bestanden" erfasst.
+
+| Nr. | Kriterium (Ticket) | So prüfe ich es (Desktop) | So prüfe ich es (Handy) | Bezug | Ergebnis |
+|---|---|---|---|---|---|
+| T1 | Seite von der Startseite mit höchstens einem Klick erreichbar und über die Navigation zu finden. | Von `#/` aus Teaser oder Navigationspunkt anklicken. Zählen: ein Klick genügt. | Gleich, Navigationspunkt über das Menü. | Nr. 8 | ⏳ |
+| T2 | Text in Alltagssprache ohne Fachbegriffe, Ablauf erklärt, 150 bis 250 Wörter, von der Geschäftsführung freigegeben. | Wörter zählen, auf Fachbegriffe (z. B. "Entgeltumwandlung", "Leasingfaktor") prüfen, Freigabe schriftlich festhalten. Keine Preise, keine Superlative, keine absoluten Zusagen, Anrede per Sie. | Lesbarkeit ohne Zoomen. | Nr. 4, 6 | ⏳ Text noch Platzhalter |
+| T3 | Button "Angebot anfragen" ist ohne Scrollen sichtbar. | Beim Laden der Seite in üblichen Fenstergrößen (1366×768, 1920×1080) sichtbar. | iPhone (z. B. 375×667) und Android: Button im ersten Bildschirm sichtbar, auch im Querformat. | neu | ⏳ Button heißt bisher anders |
+| T4 | Testanfrage kommt im vereinbarten Postfach an, Absender sieht eine Bestätigung. | Formular ausfüllen, absenden, Mail im Postfach prüfen und Bestätigung auf der Seite sehen. | Dasselbe vom Handy. | Nr. 7, 13 | ⏳ Postfach noch nicht festgelegt |
+| T5 | Formular hat Datenschutzhinweis, Pflichtfeldprüfung und ist per Tastatur bedienbar. | Nur mit Tab, Umschalt+Tab, Leertaste und Eingabe durchgehen: Reihenfolge logisch, Fokus sichtbar, Fehlermeldungen erscheinen, Pflichtfelder leer lassen. Datenschutzhinweis verlinkt auf eine echte Erklärung. | Externe Tastatur oder Bildschirmtastatur: "Weiter"-Taste springt zum nächsten Feld. | Nr. 7 | ⏳ Datenschutzerklärung noch Platzhalter |
+| T6 | Suche nach "Dienstrad" findet die Seite (Titel und Beschreibung). | `<title>` und Meta-Beschreibung der Seite enthalten "Dienstrad". In Google nach der Veröffentlichung suchen. | Dieselbe Suche am Handy. | neu | ⏳ erst nach Veröffentlichung |
+| T7 | Das Klinikum Lindenhain hat den Link zur Seite bekommen. | Versand an das Klinikum bestätigen lassen (Mail oder Notiz mit Datum). | Link am Handy öffnen, wie ihn die Pflegedienstleitungen sehen. | neu | ⏳ |
+
+### Abweichungen zwischen Ticket und Bestand (vor dem Test klären)
+
+- Der Navigationspunkt heißt "B2B", das Ticket verlangt "Für Unternehmen". Der Startseiten-Teaser heißt schon "Für Unternehmen".
+- Es gibt keinen Button "Angebot anfragen", das Formular steht direkt auf `#/b2b`.
+- Das Formular hat statt "Ansprechperson" das Feld "Name" und statt "ungefähre Zahl der Beschäftigten" das Feld "Anzahl Mitarbeitende (optional)". Das Ticket nennt das Feld als Teil des Formulars, ohne Angabe ob Pflicht.
+- Titel offen: "Dienstrad für Arbeitgeber" (Ticket) oder "Dienstrad für Unternehmen" (Seite). Tests T2 und T6 danach anpassen.
+- Offen: Soll die neue Seite `#/b2b` ersetzen, ergänzen oder davor stehen? Davon hängt ab, ob T1 und Nr. 5 auf dieselbe Seite zielen.
+- Offen: Postfach und Ansprechperson für Anfragen (Voraussetzung für T4 und Nr. 13).
+
 ## Zusätzliche Handy-Prüfungen (aus den Kriterien abgeleitet)
 
 Diese Punkte stehen nicht einzeln im PRD, sind aber Voraussetzung dafür, dass Kriterien 2, 7, 8 und 9 am Handy gelten.
