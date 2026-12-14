@@ -68,7 +68,7 @@ Ergänzt die PRD-Kriterien um die "Fertig, wenn"-Punkte des Tickets. Diese Punkt
 - Erledigt: Der Navigationspunkt heißt jetzt "Für Unternehmen" (wie im Ticket und im Startseiten-Teaser).
 - Erledigt: Der Button "Angebot anfragen" steht im Kopfbereich von `#/b2b` (führt zum Formular), im Formular selbst und im Startseiten-Teaser. Sichtbarkeit ohne Scrollen (T3) noch am Gerät prüfen.
 - Das Formular hat statt "Ansprechperson" das Feld "Name" und statt "ungefähre Zahl der Beschäftigten" das Feld "Anzahl Mitarbeitende (optional)". Das Ticket nennt das Feld als Teil des Formulars, ohne Angabe ob Pflicht.
-- Titel offen: "Dienstrad für Arbeitgeber" (Ticket) oder "Dienstrad für Unternehmen" (Seite). Tests T2 und T6 danach anpassen.
+- Erledigt: Der Seitentitel lautet "Dienstrad für Unternehmen" (Überschrift und Browser-Tab). T2 und T6 darauf prüfen.
 - Offen: Soll die neue Seite `#/b2b` ersetzen, ergänzen oder davor stehen? Davon hängt ab, ob T1 und Nr. 5 auf dieselbe Seite zielen.
 - Offen: Postfach und Ansprechperson für Anfragen (Voraussetzung für T4 und Nr. 13).
 
